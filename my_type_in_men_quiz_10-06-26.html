@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Type in Men ✨</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap');
+
+  :root {
+    --pink: #FF6B9D;
+    --pink-light: #FFB3CF;
+    --pink-pale: #FFF0F5;
+    --mauve: #C47BB5;
+    --coral: #FF8C69;
+    --cream: #FFF8F0;
+    --dark: #2D1B33;
+    --mid: #6B4C7A;
+    --gold: #FFD700;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #FFE4EE 0%, #FFF0FA 50%, #F0E8FF 100%);
+    min-height: 100vh;
+    color: var(--dark);
+  }
+
+  /* ---- SCREENS ---- */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ---- INTRO ---- */
+  #intro {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .intro-badge {
+    background: var(--pink);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+  }
+
+  .intro-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .intro-title span { color: var(--pink); }
+
+  .intro-sub {
+    font-size: 1rem;
+    color: var(--mid);
+    max-width: 320px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+
+  .compass-preview {
+    width: 200px;
+    height: 200px;
+    position: relative;
+    margin: 0 auto 2rem;
+  }
+
+  .compass-preview svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .axis-labels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    max-width: 300px;
+    margin: 0 auto 2rem;
+  }
+
+  .axis-label {
+    background: white;
+    border-radius: 12px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(255,107,157,0.15);
+  }
+
+  .axis-label.tl { color: #5B8FDB; border-top: 3px solid #5B8FDB; }
+  .axis-label.tr { color: var(--dark); border-top: 3px solid var(--dark); }
+  .axis-label.bl { color: var(--coral); border-top: 3px solid var(--coral); }
+  .axis-label.br { color: var(--pink); border-top: 3px solid var(--pink); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink), var(--mauve));
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(255,107,157,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(255,107,157,0.5); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .intro-note {
+    margin-top: 1.2rem;
+    font-size: 0.8rem;
+    color: var(--mid);
+    opacity: 0.7;
+  }
+
+  /* ---- QUIZ ---- */
+  #quiz {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .quiz-header {
+    background: white;
+    padding: 1rem 1.5rem 0.8rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .quiz-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+  }
+
+  .quiz-title-small {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--pink);
+    font-weight: 700;
+  }
+
+  .q-counter {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--mid);
+  }
+
+  .progress-bar-wrap {
+    height: 6px;
+    background: #FFE4EE;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--mauve));
+    border-radius: 10px;
+    transition: width 0.4s ease;
+  }
+
+  .quiz-body {
+    flex: 1;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .question-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(255,107,157,0.12);
+    margin-bottom: 1.5rem;
+    flex: 1;
+  }
+
+  .q-number {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 0.8rem;
+  }
+
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--dark);
+    margin-bottom: 1.2rem;
+  }
+
+  .q-image-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+    position: relative;
+    background: #f5f0f8;
+    height: 200px;
+  }
+
+  .q-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .q-image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.55));
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 1rem 0.8rem 0.5rem;
+  }
+
+  /* Likert */
+  .likert-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: var(--mid);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .likert-options {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .likert-btn {
+    flex: 1;
+    aspect-ratio: 1;
+    max-width: 56px;
+    border-radius: 50%;
+    border: 2.5px solid #F0D6E8;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .likert-btn:hover { border-color: var(--pink); background: var(--pink-pale); }
+
+  .likert-btn.selected {
+    border-color: var(--pink);
+    background: linear-gradient(135deg, var(--pink), var(--mauve));
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 3px 12px rgba(255,107,157,0.4);
+  }
+
+  .likert-btn[data-val="1"].selected { background: linear-gradient(135deg, #5B8FDB, #7B6FC8); border-color: #5B8FDB; }
+  .likert-btn[data-val="2"].selected { background: linear-gradient(135deg, #A891D4, #C47BB5); border-color: #A891D4; }
+  .likert-btn[data-val="3"].selected { background: linear-gradient(135deg, #C8B0D0, #BEA0CC); border-color: #C8B0D0; }
+  .likert-btn[data-val="4"].selected { background: linear-gradient(135deg, var(--coral), var(--pink)); border-color: var(--coral); }
+  .likert-btn[data-val="5"].selected { background: linear-gradient(135deg, var(--pink), #D63D7A); border-color: var(--pink); }
+
+  .quiz-nav {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  .btn-back {
+    background: white;
+    border: 2px solid #F0D6E8;
+    color: var(--mid);
+    padding: 0.9rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .btn-back:hover { border-color: var(--pink); color: var(--pink); }
+
+  .btn-next {
+    flex: 1;
+    background: linear-gradient(135deg, var(--pink), var(--mauve));
+    color: white;
+    border: none;
+    padding: 0.9rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255,107,157,0.35);
+    transition: all 0.2s;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .btn-next.enabled { opacity: 1; pointer-events: all; }
+  .btn-next.enabled:hover { transform: translateY(-1px); }
+
+  /* ---- RESULTS ---- */
+  #results {
+    min-height: 100vh;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .results-heading {
+    text-align: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .results-badge {
+    background: var(--pink);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 0.6rem;
+  }
+
+  .results-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--dark);
+  }
+
+  /* RESULT CARD — screenshot target */
+  #result-card {
+    background: linear-gradient(145deg, #FFF0F7, #FFF8FF);
+    border-radius: 24px;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 8px 40px rgba(255,107,157,0.2);
+    border: 2px solid rgba(255,107,157,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #result-card::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(255,107,157,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .card-header {
+    text-align: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .card-site-name {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 0.4rem;
+  }
+
+  .card-type-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 0.3rem;
+  }
+
+  .card-type-desc {
+    font-size: 0.82rem;
+    color: var(--mid);
+    line-height: 1.5;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  /* Compass Plot */
+  .compass-container {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    margin: 1.2rem auto;
+  }
+
+  .compass-svg-wrap {
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .compass-axis-labels {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+  }
+
+  .c-label {
+    position: absolute;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .c-label.top { top: 4px; left: 50%; transform: translateX(-50%); color: #5B8FDB; }
+  .c-label.bottom { bottom: 4px; left: 50%; transform: translateX(-50%); color: var(--pink); }
+  .c-label.left { left: 4px; top: 50%; transform: translateY(-50%); color: var(--coral); }
+  .c-label.right { right: 4px; top: 50%; transform: translateY(-50%); color: var(--mid); }
+
+  .quadrant-labels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .ql {
+    background: white;
+    border-radius: 10px;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.65rem;
+    text-align: center;
+    font-weight: 600;
+    color: var(--mid);
+    opacity: 0.6;
+    border: 1.5px solid transparent;
+    transition: all 0.3s;
+  }
+
+  .ql.active {
+    opacity: 1;
+    border-color: var(--pink);
+    color: var(--dark);
+    box-shadow: 0 2px 10px rgba(255,107,157,0.2);
+    background: var(--pink-pale);
+  }
+
+  /* Celebrities */
+  .celeb-section {
+    margin-top: 0.5rem;
+  }
+
+  .celeb-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-align: center;
+    margin-bottom: 0.8rem;
+  }
+
+  .celeb-row {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  .celeb-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    flex: 1;
+    max-width: 90px;
+  }
+
+  .celeb-img-wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--pink);
+    box-shadow: 0 3px 12px rgba(255,107,157,0.3);
+    background: #f5f0f8;
+  }
+
+  .celeb-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .celeb-name {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--dark);
+    text-align: center;
+  }
+
+  .card-footer {
+    margin-top: 1.2rem;
+    text-align: center;
+    font-size: 0.65rem;
+    color: var(--mid);
+    opacity: 0.5;
+    font-style: italic;
+  }
+
+  /* Action buttons */
+  .result-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .btn-share {
+    flex: 1;
+    background: linear-gradient(135deg, var(--pink), var(--mauve));
+    color: white;
+    border: none;
+    padding: 0.9rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255,107,157,0.35);
+  }
+
+  .btn-retry {
+    background: white;
+    border: 2px solid #F0D6E8;
+    color: var(--mid);
+    padding: 0.9rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+  }
+
+  .score-detail {
+    margin-top: 1.2rem;
+    width: 100%;
+    max-width: 380px;
+    background: white;
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .score-detail h4 {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.8rem;
+  }
+
+  .score-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .score-bar-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--dark);
+    width: 110px;
+    flex-shrink: 0;
+  }
+
+  .score-bar-track {
+    flex: 1;
+    height: 8px;
+    background: #F5EAF5;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease;
+  }
+
+  .score-bar-fill.x { background: linear-gradient(90deg, #5B8FDB, var(--dark)); }
+  .score-bar-fill.y { background: linear-gradient(90deg, #5B8FDB, var(--coral)); }
+
+  /* Animations */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in { animation: fadeSlideUp 0.5s ease forwards; }
+
+  @keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .dot-anim { animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.3s both; }
+
+  .heart-float {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.5rem;
+    animation: floatHeart 2s ease-out forwards;
+    z-index: 100;
+  }
+
+  @keyframes floatHeart {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-150px) scale(0.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- INTRO SCREEN -->
+<div id="intro" class="screen active">
+  <div class="intro-badge">✨ The Definitive Test</div>
+  <h1 class="intro-title">What's Your<br><span>Type in Men?</span></h1>
+  <p class="intro-sub">20 questions. Zero judgment. Find out exactly which corner of the male universe you belong in.</p>
+
+  <div class="compass-preview">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="180" height="180" rx="12" fill="white" opacity="0.7"/>
+      <line x1="100" y1="14" x2="100" y2="186" stroke="#F0D6E8" stroke-width="1.5"/>
+      <line x1="14" y1="100" x2="186" y2="100" stroke="#F0D6E8" stroke-width="1.5"/>
+      <text x="100" y="30" text-anchor="middle" fill="#5B8FDB" font-size="9" font-family="DM Sans" font-weight="700">GOLDEN RETRIEVER</text>
+      <text x="100" y="176" text-anchor="middle" fill="#FF6B9D" font-size="9" font-family="DM Sans" font-weight="700">BAD BOY</text>
+      <text x="18" y="104" fill="#FF8C69" font-size="8" font-family="DM Sans" font-weight="700">BOY NEXT DOOR</text>
+      <text x="120" y="104" fill="#6B4C7A" font-size="8" font-family="DM Sans" font-weight="700">TALL DARK STRANGER</text>
+      <!-- quadrant shading -->
+      <rect x="14" y="14" width="86" height="86" rx="8" fill="#5B8FDB" opacity="0.06"/>
+      <rect x="100" y="14" width="86" height="86" rx="8" fill="#6B4C7A" opacity="0.06"/>
+      <rect x="14" y="100" width="86" height="86" rx="8" fill="#FF8C69" opacity="0.06"/>
+      <rect x="100" y="100" width="86" height="86" rx="8" fill="#FF6B9D" opacity="0.06"/>
+      <!-- decorative dot -->
+      <circle cx="135" cy="65" r="8" fill="#FF6B9D" opacity="0.7"/>
+      <circle cx="135" cy="65" r="4" fill="white"/>
+    </svg>
+  </div>
+
+  <div class="axis-labels">
+    <div class="axis-label tl">🐶 Soft Bro Enthusiast</div>
+    <div class="axis-label tr">🖤 Mysterious Charmer Collector</div>
+    <div class="axis-label bl">🔧 Fixer-Upper Addict</div>
+    <div class="axis-label br">🚩 Walking Red Flag Magnet</div>
+  </div>
+
+  <button class="btn-primary" onclick="startQuiz()">Take the Quiz →</button>
+  <p class="intro-note">20 questions · ~3 mins · 100% accurate*<br><span style="font-size:0.7rem">*scientifically unverified but spiritually true</span></p>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-header-top">
+      <span class="quiz-title-small">My Type in Men ✨</span>
+      <span class="q-counter" id="q-counter">1 / 20</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-fill" style="width: 5%"></div>
+    </div>
+  </div>
+
+  <div class="quiz-body">
+    <div class="question-card" id="question-card">
+      <!-- filled by JS -->
+    </div>
+    <div class="quiz-nav">
+      <button class="btn-back" id="btn-back" onclick="prevQuestion()">← Back</button>
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div id="results" class="screen">
+  <div class="results-heading fade-in">
+    <div class="results-badge">Your Result</div>
+    <h2>Your type has been revealed 👀</h2>
+  </div>
+
+  <div id="result-card" class="fade-in">
+    <div class="card-header">
+      <div class="card-site-name">mytype.quiz ✨</div>
+      <div class="card-type-name" id="type-name"></div>
+      <div class="card-type-desc" id="type-desc"></div>
+    </div>
+
+    <div class="compass-container">
+      <div class="compass-svg-wrap">
+        <svg id="compass-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <!-- background -->
+          <rect x="0" y="0" width="300" height="300" rx="16" fill="white"/>
+          <!-- quadrants -->
+          <rect x="4" y="4" width="144" height="144" rx="10" fill="#5B8FDB" opacity="0.08"/>
+          <rect x="152" y="4" width="144" height="144" rx="10" fill="#6B4C7A" opacity="0.08"/>
+          <rect x="4" y="152" width="144" height="144" rx="10" fill="#FF8C69" opacity="0.08"/>
+          <rect x="152" y="152" width="144" height="144" rx="10" fill="#FF6B9D" opacity="0.08"/>
+          <!-- axes -->
+          <line x1="150" y1="8" x2="150" y2="292" stroke="#E8D0E8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="8" y1="150" x2="292" y2="150" stroke="#E8D0E8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- axis arrows -->
+          <polygon points="150,8 146,18 154,18" fill="#C0A0C8"/>
+          <polygon points="150,292 146,282 154,282" fill="#C0A0C8"/>
+          <polygon points="8,150 18,146 18,154" fill="#C0A0C8"/>
+          <polygon points="292,150 282,146 282,154" fill="#C0A0C8"/>
+          <!-- quadrant labels -->
+          <text x="76" y="76" text-anchor="middle" fill="#5B8FDB" font-size="8.5" font-family="DM Sans" font-weight="700" opacity="0.7">Soft Bro</text>
+          <text x="76" y="87" text-anchor="middle" fill="#5B8FDB" font-size="8.5" font-family="DM Sans" font-weight="700" opacity="0.7">Enthusiast</text>
+          <text x="224" y="76" text-anchor="middle" fill="#6B4C7A" font-size="8.5" font-family="DM Sans" font-weight="700" opacity="0.7">Mysterious</text>
+          <text x="224" y="87" text-anchor="middle" fill="#6B4C7A" font-size="8.5" font-family="DM Sans" font-weight="700" opacity="0.7">Charmer</text>
+          <text x="76" y="220" text-anchor="middle" fill="#FF8C69" font-size="8.5" font-family="DM Sans" font-weight="700" opacity="0.7">Fixer-Upper</text>
+          <text x="76" y="231" text-anchor="middle" fill="#FF8C69" font-size="8.5" font-family="DM Sans" font-weight="700" opacity="0.7">Addict</text>
+          <text x="224" y="220" text-anchor="middle" fill="#FF6B9D" font-size="8.5" font-family="DM Sans" font-weight="700" opacity="0.7">Red Flag</text>
+          <text x="224" y="231" text-anchor="middle" fill="#FF6B9D" font-size="8.5" font-family="DM Sans" font-weight="700" opacity="0.7">Magnet</text>
+          <!-- axis text -->
+          <text x="150" y="22" text-anchor="middle" fill="#5B8FDB" font-size="7" font-family="DM Sans" font-weight="700">GOLDEN RETRIEVER</text>
+          <text x="150" y="286" text-anchor="middle" fill="#FF6B9D" font-size="7" font-family="DM Sans" font-weight="700">BAD BOY</text>
+          <text x="150" y="145" text-anchor="middle" fill="#888" font-size="6.5" font-family="DM Sans">BOY NEXT DOOR ← → TALL DARK STRANGER</text>
+          <!-- user dot -->
+          <circle id="result-dot" cx="150" cy="150" r="11" fill="#FF6B9D" opacity="0"/>
+          <circle id="result-dot-inner" cx="150" cy="150" r="5" fill="white" opacity="0"/>
+          <circle id="result-dot-ring" cx="150" cy="150" r="18" fill="none" stroke="#FF6B9D" stroke-width="1.5" opacity="0" stroke-dasharray="4,3"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="celeb-section">
+      <div class="celeb-label">Your Celebrity Type ✨</div>
+      <div class="celeb-row" id="celeb-row">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+    <div class="card-footer">screenshot this and send to your group chat 📸</div>
+  </div>
+
+  <div class="score-detail fade-in">
+    <h4>Your Breakdown</h4>
+    <div class="score-bar-row">
+      <div class="score-bar-label">Boy Next Door →<br>Tall Dark Stranger</div>
+      <div class="score-bar-track">
+        <div class="score-bar-fill x" id="x-bar" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="score-bar-row">
+      <div class="score-bar-label">Golden Retriever →<br>Bad Boy</div>
+      <div class="score-bar-track">
+        <div class="score-bar-fill y" id="y-bar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-actions">
+    <button class="btn-share" onclick="shareResult()">📸 Screenshot & Share</button>
+    <button class="btn-retry" onclick="retakeQuiz()">Retake</button>
+  </div>
+</div>
+
+<script>
+// ─── QUESTIONS ────────────────────────────────────────────
+// Each question has: text, axes mapping {x: weight, y: weight}
+// x > 0 → Tall Dark Stranger, x < 0 → Boy Next Door
+// y > 0 → Bad Boy, y < 0 → Golden Retriever
+// celeb: optional {name, url} for image questions
+
+const questions = [
+  {
+    text: "I find it really attractive when a guy seems a little unpredictable — like you never quite know what he's thinking.",
+    axes: { x: 0.6, y: 0.8 },
+    celeb: null
+  },
+  {
+    text: "I'd rather a guy text me first than play it cool and wait for me to reach out.",
+    axes: { x: -0.8, y: -0.7 },
+    celeb: null
+  },
+  {
+    text: "Would you swipe right on someone with this kind of energy?",
+    axes: { x: 0.7, y: -0.5 },
+    celeb: { name: "Timothée Chalamet", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Timoth%C3%A9e_Chalamet_2018.png/440px-Timoth%C3%A9e_Chalamet_2018.png" }
+  },
+  {
+    text: "A guy who's openly affectionate with his friends and family is way more attractive than one who keeps things private.",
+    axes: { x: -0.9, y: -0.8 },
+    celeb: null
+  },
+  {
+    text: "There's something undeniably magnetic about someone who walks into a room and says nothing — yet everyone notices them.",
+    axes: { x: 0.8, y: 0.5 },
+    celeb: null
+  },
+  {
+    text: "Could you fall for someone with this vibe?",
+    axes: { x: -0.6, y: -0.6 },
+    celeb: { name: "Noah Centineo", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Noah_Centineo_at_the_2018_MTV_Movie_%26_TV_Awards.jpg/440px-Noah_Centineo_at_the_2018_MTV_Movie_%26_TV_Awards.jpg" }
+  },
+  {
+    text: "I'm more drawn to a guy who's well-put-together and a bit of a mystery than one who's totally open-book.",
+    axes: { x: 0.7, y: 0.3 },
+    celeb: null
+  },
+  {
+    text: "A guy who enthusiastically plans cute dates is more attractive than one who keeps things spontaneous and last-minute.",
+    axes: { x: -0.8, y: -0.6 },
+    celeb: null
+  },
+  {
+    text: "Be honest — would you swipe right on this look?",
+    axes: { x: 0.8, y: 0.7 },
+    celeb: { name: "Zayn Malik", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Zayn_Malik_in_2016.jpg/440px-Zayn_Malik_in_2016.jpg" }
+  },
+  {
+    text: "I find myself more attracted to guys who have a slightly 'rough around the edges' quality.",
+    axes: { x: 0.4, y: 0.9 },
+    celeb: null
+  },
+  {
+    text: "I think it's adorable when a guy gets genuinely excited about something he loves — even if it's dorky.",
+    axes: { x: -0.9, y: -0.9 },
+    celeb: null
+  },
+  {
+    text: "What's your honest reaction to this energy?",
+    axes: { x: 0.5, y: 0.8 },
+    celeb: { name: "Jeremy Allen White", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Jeremy_Allen_White_2022_%28cropped%29.jpg/440px-Jeremy_Allen_White_2022_%28cropped%29.jpg" }
+  },
+  {
+    text: "A guy who owns his flaws but doesn't try to fix them is more interesting than someone who has it all together.",
+    axes: { x: 0.3, y: 0.8 },
+    celeb: null
+  },
+  {
+    text: "I prefer someone who's reliable and communicates clearly over someone who keeps me guessing.",
+    axes: { x: -0.9, y: -0.8 },
+    celeb: null
+  },
+  {
+    text: "Could you see yourself with someone who looks like this?",
+    axes: { x: -0.5, y: -0.7 },
+    celeb: { name: "Shawn Mendes", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Shawn_Mendes_2018_cropped.jpg/440px-Shawn_Mendes_2018_cropped.jpg" }
+  },
+  {
+    text: "There's something that draws me to guys who seem like they have a whole complicated inner world you'd spend years trying to understand.",
+    axes: { x: 0.7, y: 0.6 },
+    celeb: null
+  },
+  {
+    text: "I'm more into the big, warm, 'I'll carry your groceries and remember your dog's birthday' type than the brooding silent type.",
+    axes: { x: -0.6, y: -1.0 },
+    celeb: null
+  },
+  {
+    text: "First impression check — would you give him a chance?",
+    axes: { x: 0.9, y: 0.4 },
+    celeb: { name: "Jacob Elordi", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Jacob_Elordi_2023.jpg/440px-Jacob_Elordi_2023.jpg" }
+  },
+  {
+    text: "I'd rather a guy with a complicated past who's interesting than a stable, simple one who's easy.",
+    axes: { x: 0.4, y: 0.9 },
+    celeb: null
+  },
+  {
+    text: "Final check — does he do it for you?",
+    axes: { x: -0.7, y: -0.8 },
+    celeb: { name: "Harry Styles", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Harry_Styles_2019_%28cropped%29.jpg/440px-Harry_Styles_2019_%28cropped%29.jpg" }
+  }
+];
+
+// ─── TYPES ────────────────────────────────────────────────
+const types = {
+  tl: {
+    name: "The Soft Bro\nEnthusiast",
+    emoji: "🐶",
+    desc: "You want the guy who shows up, texts back, and cries at dog videos. Emotionally available energy. Golden Retriever vibes, boy-next-door packaging.",
+    celebs: [
+      { name: "Harry Styles", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Harry_Styles_2019_%28cropped%29.jpg/440px-Harry_Styles_2019_%28cropped%29.jpg" },
+      { name: "Shawn Mendes", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Shawn_Mendes_2018_cropped.jpg/440px-Shawn_Mendes_2018_cropped.jpg" },
+      { name: "Noah Centineo", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Noah_Centineo_at_the_2018_MTV_Movie_%26_TV_Awards.jpg/440px-Noah_Centineo_at_the_2018_MTV_Movie_%26_TV_Awards.jpg" }
+    ]
+  },
+  tr: {
+    name: "The Mysterious\nCharmer Collector",
+    emoji: "🖤",
+    desc: "You want the dark, tall, impossibly attractive one who smolders from across the room and texts back eventually. Chaos? A little. Worth it? Probably.",
+    celebs: [
+      { name: "Timothée Chalamet", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Timoth%C3%A9e_Chalamet_2018.png/440px-Timoth%C3%A9e_Chalamet_2018.png" },
+      { name: "Zayn Malik", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Zayn_Malik_in_2016.jpg/440px-Zayn_Malik_in_2016.jpg" },
+      { name: "Jacob Elordi", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Jacob_Elordi_2023.jpg/440px-Jacob_Elordi_2023.jpg" }
+    ]
+  },
+  bl: {
+    name: "The Fixer-Upper\nAddict",
+    emoji: "🔧",
+    desc: "You see potential in everyone — including the emotionally unavailable boy next door who definitely needs saving. Your love language is convincing yourself he'll change.",
+    celebs: [
+      { name: "Jeremy Allen White", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Jeremy_Allen_White_2022_%28cropped%29.jpg/440px-Jeremy_Allen_White_2022_%28cropped%29.jpg" },
+      { name: "Noah Centineo", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Noah_Centineo_at_the_2018_MTV_Movie_%26_TV_Awards.jpg/440px-Noah_Centineo_at_the_2018_MTV_Movie_%26_TV_Awards.jpg" },
+      { name: "Shawn Mendes", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Shawn_Mendes_2018_cropped.jpg/440px-Shawn_Mendes_2018_cropped.jpg" }
+    ]
+  },
+  br: {
+    name: "The Walking Red\nFlag Magnet",
+    emoji: "🚩",
+    desc: "Hot. Complicated. Unavailable. You're magnetised to the brooding stranger with mysterious plans and no clear future. Therapy? Highly recommended. Type? Iconic.",
+    celebs: [
+      { name: "Zayn Malik", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Zayn_Malik_in_2016.jpg/440px-Zayn_Malik_in_2016.jpg" },
+      { name: "Jacob Elordi", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Jacob_Elordi_2023.jpg/440px-Jacob_Elordi_2023.jpg" },
+      { name: "Jeremy Allen White", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Jeremy_Allen_White_2022_%28cropped%29.jpg/440px-Jeremy_Allen_White_2022_%28cropped%29.jpg" }
+    ]
+  }
+};
+
+// ─── STATE ────────────────────────────────────────────────
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+
+// ─── FUNCTIONS ────────────────────────────────────────────
+function startQuiz() {
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  const card = document.getElementById('question-card');
+  const total = questions.length;
+
+  document.getElementById('q-counter').textContent = `${current + 1} / ${total}`;
+  document.getElementById('progress-fill').style.width = `${((current + 1) / total) * 100}%`;
+  document.getElementById('btn-back').style.visibility = current === 0 ? 'hidden' : 'visible';
+
+  const labels = ['Strongly<br>Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly<br>Agree'];
+
+  let imageHtml = '';
+  if (q.celeb) {
+    imageHtml = `
+      <div class="q-image-wrap">
+        <img src="${q.celeb.url}" alt="${q.celeb.name}" loading="lazy" onerror="this.parentElement.style.display='none'">
+        <div class="q-image-caption">📸 ${q.celeb.name}</div>
+      </div>`;
+  }
+
+  const selected = answers[current];
+  let btnsHtml = '';
+  for (let i = 1; i <= 5; i++) {
+    btnsHtml += `<button class="likert-btn${selected === i ? ' selected' : ''}" data-val="${i}" onclick="selectAnswer(${i})">${i}</button>`;
+  }
+
+  card.innerHTML = `
+    <div class="q-number">Question ${current + 1}</div>
+    <div class="q-text">${q.text}</div>
+    ${imageHtml}
+    <div class="likert-labels">
+      <span>Strongly<br>Disagree</span>
+      <span></span>
+      <span>Neutral</span>
+      <span></span>
+      <span>Strongly<br>Agree</span>
+    </div>
+    <div class="likert-options">${btnsHtml}</div>
+  `;
+
+  updateNextBtn();
+  card.classList.remove('fade-in');
+  void card.offsetWidth;
+  card.classList.add('fade-in');
+}
+
+function selectAnswer(val) {
+  answers[current] = val;
+  document.querySelectorAll('.likert-btn').forEach(btn => {
+    btn.classList.toggle('selected', parseInt(btn.dataset.val) === val);
+  });
+  updateNextBtn();
+  spawnHeart();
+}
+
+function updateNextBtn() {
+  const btn = document.getElementById('btn-next');
+  const hasAnswer = answers[current] !== null;
+  btn.classList.toggle('enabled', hasAnswer);
+  btn.textContent = current === questions.length - 1 ? (hasAnswer ? 'See My Results ✨' : 'Next →') : 'Next →';
+}
+
+function nextQuestion() {
+  if (answers[current] === null) return;
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function prevQuestion() {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
+}
+
+function calculateScores() {
+  let xScore = 0, yScore = 0;
+  let xWeight = 0, yWeight = 0;
+
+  answers.forEach((answer, i) => {
+    if (answer === null) return;
+    const q = questions[i];
+    // map 1-5 likert to -2 to +2
+    const val = answer - 3;
+
+    if (q.axes.x !== 0) {
+      xScore += val * q.axes.x;
+      xWeight += Math.abs(q.axes.x);
+    }
+    if (q.axes.y !== 0) {
+      yScore += val * q.axes.y;
+      yWeight += Math.abs(q.axes.y);
+    }
+  });
+
+  // normalise to -1 to +1
+  const xNorm = xWeight > 0 ? Math.max(-1, Math.min(1, xScore / xWeight / 2)) : 0;
+  const yNorm = yWeight > 0 ? Math.max(-1, Math.min(1, yScore / yWeight / 2)) : 0;
+
+  return { x: xNorm, y: yNorm };
+}
+
+function getType(x, y) {
+  if (x >= 0 && y <= 0) return 'tr'; // Tall Dark + Golden Retriever
+  if (x < 0 && y <= 0) return 'tl';  // Boy Next Door + Golden Retriever
+  if (x >= 0 && y > 0) return 'br';  // Tall Dark + Bad Boy
+  return 'bl';                         // Boy Next Door + Bad Boy
+}
+
+function showResults() {
+  const { x, y } = calculateScores();
+  const quadrant = getType(x, y);
+  const typeData = types[quadrant];
+
+  showScreen('results');
+
+  // type name & desc
+  document.getElementById('type-name').textContent = typeData.emoji + ' ' + typeData.name.replace('\n', ' ');
+  document.getElementById('type-desc').textContent = typeData.desc;
+
+  // plot dot
+  // x: -1 = left (16px), +1 = right (284px) → center 150, range 134
+  // y: -1 = top (16px), +1 = bottom (284px) — but y axis: golden retriever = top = y negative
+  const dotX = 150 + x * 126;
+  const dotY = 150 + y * 126; // y > 0 = bad boy = lower on compass
+
+  setTimeout(() => {
+    const dot = document.getElementById('result-dot');
+    const dotInner = document.getElementById('result-dot-inner');
+    const dotRing = document.getElementById('result-dot-ring');
+    [dot, dotInner, dotRing].forEach(el => {
+      el.setAttribute('cx', dotX);
+      el.setAttribute('cy', dotY);
+      el.setAttribute('opacity', '1');
+    });
+    dot.classList.add('dot-anim');
+  }, 400);
+
+  // celebs
+  const celebRow = document.getElementById('celeb-row');
+  celebRow.innerHTML = typeData.celebs.map(c => `
+    <div class="celeb-item">
+      <div class="celeb-img-wrap">
+        <img src="${c.url}" alt="${c.name}" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="celeb-name">${c.name}</div>
+    </div>
+  `).join('');
+
+  // score bars
+  setTimeout(() => {
+    document.getElementById('x-bar').style.width = `${((x + 1) / 2) * 100}%`;
+    document.getElementById('y-bar').style.width = `${((y + 1) / 2) * 100}%`;
+  }, 600);
+}
+
+function shareResult() {
+  const card = document.getElementById('result-card');
+  const type = document.getElementById('type-name').textContent;
+
+  if (navigator.share) {
+    navigator.share({
+      title: 'My Type in Men Quiz',
+      text: `I got "${type}" on the My Type in Men compass quiz! What's yours?`,
+      url: window.location.href
+    }).catch(() => {});
+  } else {
+    alert(`📸 Screenshot your result card to share!\n\nYour type: ${type}`);
+  }
+}
+
+function retakeQuiz() {
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  showScreen('intro');
+}
+
+function spawnHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart-float';
+  heart.textContent = ['💕', '✨', '💖', '🌸', '💗'][Math.floor(Math.random() * 5)];
+  heart.style.left = `${20 + Math.random() * 60}%`;
+  heart.style.bottom = '30%';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 2000);
+}
+</script>
+</body>
+</html>
